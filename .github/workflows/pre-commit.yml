@@ -1,11 +1,4 @@
-on:
-  push:
-    branches:
-      - master
-      - develop
-    tags:
-      - '*'
-  pull_request:
+on: push
 
 name: pre-commit
 
@@ -15,12 +8,13 @@ concurrency:
   # concurrency group while a previous build is running it will be canceled.
   # Repeated pushes to a PR will cancel all previous builds, while multiple
   # merges to a branch will not cancel.
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || 
+    github.sha }}
   cancel-in-progress: true
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

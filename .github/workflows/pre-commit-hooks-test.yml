@@ -1,23 +1,9 @@
 name: pre-commit
 
-on:
-  push:
-    branches:
-      - master
-      - develop
-    tags:
-      - '*'
-  pull_request:
-    paths:
-      - .github/workflows/pre-commit-hooks-test.yml
-      - .pre-commit-hooks.yaml
-      - tests/pre-commit-hooks/*
-      - requirements.txt
-      - setup.py
-
+on: push
 jobs:
   hooks-test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     name: test hooks
     steps:
       - uses: actions/checkout@v4
